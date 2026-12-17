@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Backpacks & Snax | Daypacking, national parks, long road trips</title>
 <meta name="description" content="Ben and Amy's trail-tested trip plans, gear notes, and national park routes, plus the truck build that turns weekend trips into weeks on the road.">
@@ -15,13 +15,65 @@
 <meta property="og:image" content="https://backpacksandsnax.com/img/07-rig-at-sunset-1080.png">
 <meta name="theme-color" content="#2A2329">
 <link rel="icon" type="image/png" href="img/01-trailhead-badge-320.png">
+<link rel="preload" href="/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://backpacksandsnax.com/#org",
+      "name": "Backpacks & Snax",
+      "alternateName": [
+        "Backpacks and Snax",
+        "backpacksandsnax"
+      ],
+      "url": "https://backpacksandsnax.com/",
+      "logo": "https://backpacksandsnax.com/img/01-trailhead-badge-1080.png",
+      "description": "Daypacking, national parks, long road trips. Trail-tested tips + the gear to survive the Great Outdoors or the Grand Hotel.",
+      "disambiguatingDescription": "Adventure couple Ben and Amy's trip planning and national park brand, spelled S-N-A-X.",
+      "email": "info@backpacksandsnax.com",
+      "founder": [
+        {
+          "@type": "Person",
+          "name": "Ben"
+        },
+        {
+          "@type": "Person",
+          "name": "Amy"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/backpacksandsnax/",
+        "https://linktr.ee/backpacksandsnax",
+        "https://backpacksandsnax.shop/",
+        "https://backpacksandsnax.club/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://backpacksandsnax.com/#website",
+      "name": "Backpacks & Snax",
+      "alternateName": [
+        "Backpacks and Snax",
+        "backpacksandsnax"
+      ],
+      "url": "https://backpacksandsnax.com/",
+      "publisher": {
+        "@id": "https://backpacksandsnax.com/#org"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="/"><img src="img/01-trailhead-badge-320.png" alt="" width="36" height="36">Backpacks &amp; Snax</a>
+    <a class="brand" href="/"><img src="img/01-trailhead-badge-72.png" alt="" width="36" height="36">Backpacks &amp; Snax</a>
     <nav aria-label="Main">
       <a href="#what">What we do</a>
       <a href="#next">Coming soon</a>
@@ -47,11 +99,11 @@
   <section id="what">
     <div class="wrap">
       <p class="eyebrow">What you'll find here</p>
-      <h2>How to plan a trip and actually take it</h2>
+      <h2>How to plan a trip, then take it</h2>
       <p class="intro">Everything we post comes from a trip we took ourselves: the route, what it cost, what we packed, and what we'd change next time.</p>
       <div class="cards">
-        <div class="card"><span class="num">01</span><h3>Trip plans we actually ran</h3><p>Day-by-day routes with the drive times, stays, and food stops, plus a live map you can save.</p></div>
-        <div class="card"><span class="num">02</span><h3>Gear that earned its spot</h3><p>What we carry, what we left home, and what survived the rain. Honest notes, no filler.</p></div>
+        <div class="card"><span class="num">01</span><h3>Day-by-day trip plans</h3><p>Day-by-day routes with the drive times, stays, and food stops, plus a live map you can save.</p></div>
+        <div class="card"><span class="num">02</span><h3>Gear that earned its spot</h3><p>What we carry, what we left home, and what survived the rain.</p></div>
         <div class="card"><span class="num">03</span><h3>National parks, properly</h3><p>Scrambles, trail notes, and park-by-park planning across the US, Canada, and Mexico.</p></div>
         <div class="card"><span class="num">04</span><h3>The road office</h3><p>Our GMC Sierra build with Starlink, and how we're turning weekend trips into weeks of working from the road.</p></div>
       </div>
@@ -61,7 +113,7 @@
   <section id="next" class="dark">
     <div class="wrap">
       <p class="eyebrow">Shop &amp; Club</p>
-      <h2>Guides, gear, and a crew to go with</h2>
+      <h2>Guides, gear, and good company</h2>
       <p class="intro">The Shop is open with a free trip map, and the Club is on the way. Follow along on Instagram to hear first.</p>
       <div class="next">
         <div class="next-item">
@@ -85,8 +137,8 @@
       <div>
         <p class="eyebrow">About us</p>
         <h2>Ben &amp; Amy</h2>
-        <p>We're a weekend adventure duo with a lot of national park miles behind us: backpacking, scrambling, and long drives across the US, Canada, and some of Mexico.</p>
-        <p>Now we're kitting out a GMC Sierra with Starlink to stretch weekend trips into weeks on the road, and sharing how we plan every one along the way.</p>
+        <p>We're a weekend adventure duo with a lot of national park miles behind us: backpacking, scrambling, and long drives across the US, Canada, and some of Mexico. We also scout the best gluten-free food along the way, because you can eat WELL and stay gluten free.</p>
+        <p>Now we're kitting out a GMC Sierra with Starlink to stretch weekend trips into weeks on the road, and sharing how we plan each one.</p>
         <p>Questions, ideas, or a trip you want us to cover? <a href="mailto:info@backpacksandsnax.com">info@backpacksandsnax.com</a></p>
       </div>
       <img src="img/07-rig-at-sunset-1080.png" alt="Illustration of a dark pickup truck with a backpack in the bed and a Starlink dish, driving past a sunset. Text: Backpacks and Snax, Weekend Range, Weekday Ready" width="1080" height="1080" loading="lazy">
