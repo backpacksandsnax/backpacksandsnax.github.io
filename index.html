@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Backpacks & Snax | Daypacking, national parks, long road trips</title>
 <meta name="description" content="Ben and Amy's trail-tested trip plans, gear notes, and national park routes, plus the truck build that turns weekend trips into weeks on the road.">
@@ -17,7 +17,10 @@
 <link rel="icon" type="image/png" href="img/01-trailhead-badge-320.png">
 <link rel="preload" href="/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" imagesrcset="/img/home/ridge-1000.webp 1000w, /img/home/ridge-1600.webp 1600w" imagesizes="(max-width: 640px) 560px, max(100vw, 150vh)" fetchpriority="high">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="home.css">
+<script type="module" src="hero.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -48,8 +51,7 @@
       "sameAs": [
         "https://www.instagram.com/backpacksandsnax/",
         "https://linktr.ee/backpacksandsnax",
-        "https://backpacksandsnax.shop/",
-        "https://backpacksandsnax.club/"
+        "https://backpacksandsnax.shop/"
       ]
     },
     {
@@ -75,58 +77,111 @@
   <div class="wrap">
     <a class="brand" href="/"><img src="img/01-trailhead-badge-72.png" alt="" width="36" height="36">Backpacks &amp; Snax</a>
     <nav aria-label="Main">
-      <a href="#what">What we do</a>
-      <a href="#next">Coming soon</a>
+      <a href="#trips">Trips</a>
+      <a href="https://backpacksandsnax.shop/">Shop</a>
       <a href="#about">About</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <div class="hero">
+  <section class="scene" id="hero" aria-label="Backpacks and Snax: the Tetons from afternoon to moonlight">
+    <div class="scene-pin">
+      <div class="sky" aria-hidden="true"><i class="sky-0"></i><i class="sky-1"></i><i class="sky-2"></i><i class="sky-3"></i></div>
+      <div class="glow" aria-hidden="true"></div>
+      <div class="stars" aria-hidden="true"><i class="st st-a"></i><i class="st st-b"></i><i class="st st-c"></i><i class="st st-d"></i></div>
+      <div class="clouds" aria-hidden="true"><i></i><i class="k1"></i><i class="k2"></i><i class="k3"></i></div>
+      <div class="moonglow" aria-hidden="true"></div>
+      <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="bs-edge" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.6" result="b"/><feComposite in="SourceAlpha" in2="b" operator="arithmetic" k2="1.3" k3="-1.3" result="edge"/><feFlood flood-color="#6B5F45" flood-opacity=".5"/><feComposite in2="edge" operator="in" result="shade"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/></feMerge></filter></svg>
+      <div class="dayscape" aria-hidden="true"><i></i><img class="horizon" data-src="img/home/vineyard-top-1600.webp" data-srcset="img/home/vineyard-top-800.webp 800w, img/home/vineyard-top-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="896"></div>
+      <h1 class="wordmark"><span>Backpacks</span> <em>&amp;</em> <span>Snax</span></h1>
+      <div class="sun" aria-hidden="true"><i></i><i class="k1"></i></div>
+      <div class="ridge-stack">
+        <img class="ridge" src="img/home/ridge-1600.webp" srcset="img/home/ridge-1000.webp 1000w, img/home/ridge-1600.webp 1600w" sizes="(max-width: 640px) 560px, max(100vw, 150vh)" alt="The Tetons above Taggart Lake, photographed on our 2022 trip" width="1600" height="1200" fetchpriority="high">
+        <img class="ridge ridge-relit" data-src="img/home/ridge-relit-1600.webp" data-srcset="img/home/ridge-relit-1000.webp 1000w, img/home/ridge-relit-1600.webp 1600w" sizes="(max-width: 640px) 560px, max(100vw, 150vh)" alt="" aria-hidden="true" width="1600" height="1200">
+        <div class="rmask ridge-air" aria-hidden="true"><i></i><i class="k1"></i><i class="k2"></i><i class="k3"></i></div>
+        <div class="rmask ridge-spill" aria-hidden="true"><i></i><i class="k1w"></i></div>
+        <div class="rmask ridge-wrap" aria-hidden="true"><i></i><i class="k1w"></i></div>
+        <div class="ridge-night" aria-hidden="true"><i class="nd"></i><i class="nb"></i></div>
+        <canvas class="moonlight" width="480" height="360" aria-hidden="true"></canvas>
+        <canvas class="moonbeams" width="240" height="180" aria-hidden="true"></canvas>
+      </div>
+      <div class="haze-fade" aria-hidden="true"><div class="haze"><i></i><i class="k1"></i><i class="k2"></i><i class="k3"></i></div></div>
+    </div>
+  </section>
+
+  <section class="feature" aria-labelledby="feature-title">
+    <img class="f-top" data-src="img/home/vineyard-top-1600.webp" data-srcset="img/home/vineyard-top-800.webp 800w, img/home/vineyard-top-1600.webp 1600w" sizes="100vw" alt="" aria-hidden="true" width="1600" height="896">
+    <img class="f-trees" data-src="img/home/vineyard-trees-1600.webp" data-srcset="img/home/vineyard-trees-800.webp 800w, img/home/vineyard-trees-1600.webp 1600w" sizes="100vw" alt="" aria-hidden="true" width="1600" height="896">
+    <img class="f-day" data-src="img/home/vineyard-day-1600.webp" data-srcset="img/home/vineyard-day-800.webp 800w, img/home/vineyard-day-1600.webp 1600w" sizes="100vw" alt="Amy walking between rows of vines at Luckett Vineyards, Nova Scotia" width="1600" height="896">
+    <noscript><img class="f-nojs" src="img/home/vineyard-top-1600.webp" srcset="img/home/vineyard-top-800.webp 800w, img/home/vineyard-top-1600.webp 1600w" sizes="100vw" alt="Amy walking between rows of vines at Luckett Vineyards, Nova Scotia" width="1600" height="896" loading="lazy"></noscript>
+    <div class="feature-copy">
+      <p class="sc">Nova Scotia &middot; The Maritime Loop</p>
+      <h2 id="feature-title">Eight days around<span>Nova Scotia, New Brunswick, and Cape Breton</span></h2>
+      <a class="text-link" href="https://backpacksandsnax.shop/maritime-loop.html">See the route</a>
+    </div>
+  </section>
+
+  <section class="home-sec gallery" aria-labelledby="gallery-title">
     <div class="wrap">
-      <img class="badge" src="img/01-trailhead-badge-1080.png" alt="Backpacks and Snax trailhead badge: a blue backpack in front of a sunset, ringed by the words Trail-tested, Road-tripped" width="1080" height="1080">
-      <h1>Backpacks &amp; Snax</h1>
-      <p class="sub">Trail-tested &middot; Road-tripped</p>
-      <p class="lead">Daypacking, national parks, long road trips. Trail-tested tips + the gear to survive the Great Outdoors or the Grand Hotel.</p>
-      <div class="buttons">
-        <a class="btn btn-solid" href="https://www.instagram.com/backpacksandsnax/" rel="me">Follow on Instagram</a>
-        <a class="btn btn-line" href="https://linktr.ee/backpacksandsnax">All our links</a>
+      <p class="eyebrow">Where we've been</p>
+      <h2 id="gallery-title">Steal our trips!<span>Tips, maps, and gear to take your next adventure.</span></h2>
+      <p class="intro">Everything we post comes from a trip we took ourselves: the route, what it cost, what we packed, and what we'd change next time.</p>
+      <div class="gallery-row">
+        <figure><img src="img/home/barn-800.webp" srcset="img/home/barn-800.webp 800w, img/home/barn-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 340px" alt="A weathered barn on Mormon Row with the Tetons behind it" width="800" height="600" loading="lazy"><figcaption><span class="sc">Wyoming</span>The Tetons, six days on the loop</figcaption></figure>
+        <figure><img src="img/home/canyon-800.webp" srcset="img/home/canyon-800.webp 800w, img/home/canyon-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 340px" alt="Amy at the Grand Canyon rim in a winter hat" width="800" height="600" loading="lazy"><figcaption><span class="sc">Arizona</span>Photos never do it justice</figcaption></figure>
+        <figure><img src="img/home/dinner-800.webp" srcset="img/home/dinner-800.webp 800w, img/home/dinner-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 340px" alt="Ben and Amy toasting at dinner with the Tetons out the window" width="800" height="600" loading="lazy"><figcaption><span class="sc">Snax</span>Gluten free, and eating well</figcaption></figure>
       </div>
     </div>
-  </div>
+  </section>
 
-  <section id="what">
+  <section class="home-sec plans" id="trips" aria-labelledby="plans-title">
     <div class="wrap">
-      <p class="eyebrow">What you'll find here</p>
-      <h2>How to plan a trip, then take it</h2>
-      <p class="intro">Everything we post comes from a trip we took ourselves: the route, what it cost, what we packed, and what we'd change next time.</p>
-      <div class="cards">
-        <div class="card"><span class="num">01</span><h3>Day-by-day trip plans</h3><p>Day-by-day routes with the drive times, stays, and food stops, plus a live map you can save.</p></div>
-        <div class="card"><span class="num">02</span><h3>Gear that earned its spot</h3><p>What we carry, what we left home, and what survived the rain.</p></div>
-        <div class="card"><span class="num">03</span><h3>National parks, properly</h3><p>Scrambles, trail notes, and park-by-park planning across the US, Canada, and Mexico.</p></div>
-        <div class="card"><span class="num">04</span><h3>The road office</h3><p>Our GMC Sierra build with Starlink, and how we're turning weekend trips into weeks of working from the road.</p></div>
+      <div class="plans-top">
+        <img src="img/01-trailhead-badge-320.png" alt="" width="320" height="320" loading="lazy">
+        <div>
+          <p class="eyebrow">Field plans</p>
+          <h2 id="plans-title">Our trip maps</h2>
+          <p>The Maritime Loop map is free in the Shop now, with a day-by-day plan. Tetons and Arizona are next.</p>
+        </div>
+      </div>
+      <div class="plan-grid">
+        <article class="plan">
+          <img src="img/home/flowerpot-800.webp" srcset="img/home/flowerpot-800.webp 800w, img/home/flowerpot-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 340px" alt="The Flowerpot Rock at Hopewell Rocks at low tide" width="800" height="1200" loading="lazy">
+          <span class="sc">Field plan No. 1</span>
+          <h3><a href="https://backpacksandsnax.shop/maritime-loop.html">The Maritime Loop</a></h3>
+          <dl><dt>Days</dt><dd>8</dd><dt>Miles</dt><dd>About 1,350</dd><dt>Best for</dt><dd>Tides, coast, wine</dd></dl>
+          <span class="stamp">Free map</span>
+        </article>
+        <article class="plan">
+          <img src="img/home/amy-cabin-800.webp" srcset="img/home/amy-cabin-800.webp 800w, img/home/amy-cabin-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 340px" alt="Amy in a wildflower meadow by a cabin, the Tetons behind" width="800" height="1066" loading="lazy">
+          <span class="sc">Field plan No. 2</span>
+          <h3>Tetons &amp; Yellowstone</h3>
+          <dl><dt>Days</dt><dd>6</dd><dt>Best for</dt><dd>Lakes, wildlife, geysers</dd></dl>
+          <span class="stamp soon">Map coming</span>
+        </article>
+        <article class="plan">
+          <img src="img/home/slot-800.webp" srcset="img/home/slot-800.webp 800w, img/home/slot-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 340px" alt="Light falling into a red slot canyon" width="800" height="1066" loading="lazy">
+          <span class="sc">Field plan No. 3</span>
+          <h3>Arizona over the holidays</h3>
+          <dl><dt>Days</dt><dd>8</dd><dt>Best for</dt><dd>Canyons, cold mornings</dd></dl>
+          <span class="stamp soon">Map coming</span>
+        </article>
       </div>
     </div>
   </section>
 
   <section id="next" class="dark">
     <div class="wrap">
-      <p class="eyebrow">Shop &amp; Club</p>
-      <h2>Guides, gear, and good company</h2>
-      <p class="intro">The Shop is open with a free trip map, and the Club is on the way. Follow along on Instagram to hear first.</p>
+      <p class="eyebrow">The Shop</p>
+      <h2>Guides and gear</h2>
+      <p class="intro">The Shop is open with free trip maps. Follow along on Instagram to hear first.</p>
       <div class="next">
         <div class="next-item">
           <h3>The Shop</h3>
           <p class="domain"><a href="https://backpacksandsnax.shop">backpacksandsnax.shop</a></p>
           <p>Trip guides and maps built from our own routes. Start with the first one, free: <a href="https://backpacksandsnax.shop/maritime-loop.html">the Maritime Loop</a>.</p>
           <span class="pill">Now open</span>
-        </div>
-        <div class="next-item">
-          <h3>The Club</h3>
-          <p class="domain"><a href="https://backpacksandsnax.club">backpacksandsnax.club</a></p>
-          <p>A members' community for people who plan real trips: route swaps, trip reports, and planning help.</p>
-          <span class="pill">In the works</span>
         </div>
       </div>
     </div>
@@ -138,7 +193,7 @@
         <p class="eyebrow">About us</p>
         <h2>Ben &amp; Amy</h2>
         <p>We're a weekend adventure duo with a lot of national park miles behind us: backpacking, scrambling, and long drives across the US, Canada, and some of Mexico. We also scout the best gluten-free food along the way, because you can eat WELL and stay gluten free.</p>
-        <p>Now we're kitting out a GMC Sierra with Starlink to stretch weekend trips into weeks on the road, and sharing how we plan each one.</p>
+        <p>Now we're kitting out a GMC Sierra (Starlink is next on the list) to stretch weekend trips into weeks on the road, and sharing how we plan each one.</p>
         <p>Questions, ideas, or a trip you want us to cover? <a href="mailto:info@backpacksandsnax.com">info@backpacksandsnax.com</a></p>
       </div>
       <img src="img/07-rig-at-sunset-1080.png" alt="Illustration of a dark pickup truck with a backpack in the bed and a Starlink dish, driving past a sunset. Text: Backpacks and Snax, Weekend Range, Weekday Ready" width="1080" height="1080" loading="lazy">

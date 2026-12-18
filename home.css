@@ -1,0 +1,269 @@
+/* Homepage redesign (2026-12-17), built from the HQ lookbook Ben approved.
+   Layout after Ralph Lauren, details after L.L. Bean, motion in the hero only.
+   Loaded after site.css, which holds the palette, fonts, top bar, and footer.
+
+   Smooth scroll (Ben, 2026-12-17: "make the scroll smoother"): every movement and crossfade in the hero
+   is a CSS animation on a scroll timeline. In browsers with scroll-driven animations (Chrome, Edge,
+   Safari 26) they run on the compositor thread, in step with the scroll, whatever the page is doing. Elsewhere
+   hero.js steps the same animations. Only transform and opacity animate (plus the name's color and glow
+   for a short stretch at dusk), so nothing repaints the sky or the range while you scroll.
+   Animation percentages are scroll progress through the hero: 0% afternoon, 32% sunset, 62% blue hour,
+   100% night. */
+
+@font-face { font-family: "Cormorant Garamond"; src: url("fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0026; }
+
+/* ---------- top bar sits over the hero ---------- */
+.topbar { position: relative; z-index: 5; }
+
+/* ---------- scroll timelines ---------- */
+/* every animated hero layer (the twinkling stars keep their own clock), and the day vineyard photo */
+/* --ovl: how far the vineyard section rides up over the hero (its negative top margin) */
+:root { --ovl: 24vw; }
+@media (max-width: 760px) { :root { --ovl: 30vh; } }
+.scene-pin :not(.st), .feature .f-day { animation-duration: 1s; animation-timing-function: linear; animation-fill-mode: both; animation-play-state: paused; animation-delay: 0s; }
+@supports (animation-timeline: view()) {
+  .scene { view-timeline: --hero block; }
+  .feature { view-timeline: --feat block; }
+  .scene-pin :not(.st) { animation-duration: auto; animation-timeline: --hero; animation-range: contain 0% contain 100%; animation-play-state: running; }
+  /* Into the vineyard (Ben, 2026-12-17): as the vineyard rides up over the hero, the range and its haze
+     fade away, the vineyard's daytime sky and horizon fade in behind the name, and the trees turn from night
+     to day in front of it. The name stays, hazy, between the two. Ranges count from the moment the
+     vineyard's top edge appears; contain 100% (exit 0%) is where the hero lets go and both scroll together. */
+  .scene-pin .ridge-stack, .scene-pin .sun { animation-range: contain 0% contain 100%, contain calc(100% - var(--ovl)) exit 10vh; }
+  .scene-pin .haze-fade { animation-range: contain calc(100% - var(--ovl)) exit 10vh; }
+  .scene-pin .dayscape { animation-range: contain calc(100% - var(--ovl) * .5) exit 22vh; }
+  .scene-pin .dayscape .horizon { animation-range: contain calc(100% - var(--ovl)) contain 100%; }
+  .scene-pin .wordmark { animation-range: contain 0% contain 100%, contain 0% contain 100%, contain calc(100% - var(--ovl) * .5) exit 22vh; }
+  .scene-pin .wordmark span, .scene-pin .wordmark em { animation-range: contain calc(100% - var(--ovl) * .5) exit 22vh; }
+  .feature .f-day { animation-duration: auto; animation-timeline: --feat; animation-range: entry calc(var(--ovl) * .5) entry calc(var(--ovl) + 22vh); animation-play-state: running; }
+}
+
+/* ---------- hero: our Tetons photo in layers, afternoon to moonlight ---------- */
+.scene, .feature { padding: 0; }
+.scene { position: relative; height: 280vh; background: var(--aubergine); }
+/* clipped at the sides only: the daytime horizon hangs below the pin, under the vineyard's see-through sky */
+.scene-pin { position: sticky; top: 0; height: 100vh; overflow-x: clip; overflow-y: visible; }
+.sky, .stars, .haze, .rmask, .ridge-night { position: absolute; inset: 0; pointer-events: none; }
+.sky i, .clouds i, .haze i, .ridge-air i, .ridge-night i { position: absolute; inset: 0; }
+
+/* sky: four fixed gradients sampled from our Teton photos, each fading in over the last */
+.sky-0 { background: linear-gradient(180deg, #A9BCCB 0%, #C3CDD3 22%, #D9D6CB 40%, #E6D3BA 54%, #EBD0B0 68%); }
+.sky-1 { background: linear-gradient(180deg, #7D8DA2 0%, #A6A7AE 22%, #CBB2A0 40%, #E1A780 54%, #E9A46C 68%); animation-name: in-0-32; }
+.sky-2 { background: linear-gradient(180deg, #2E3B55 0%, #4C5872 22%, #7E7F93 40%, #B39A93 54%, #C99E86 68%); animation-name: in-32-62; }
+.sky-3 { background: linear-gradient(180deg, #05070F 0%, #090E1F 22%, #0E1730 40%, #182647 54%, #2C4470 68%); animation-name: in-62-100; }
+.k1 { animation-name: in-0-32; }
+.k2 { animation-name: in-32-62; }
+.k3 { animation-name: in-62-100; }
+@keyframes in-0-32 { 0% { opacity: 0; } 32%, 100% { opacity: 1; } }
+@keyframes in-32-62 { 0%, 32% { opacity: 0; } 62%, 100% { opacity: 1; } }
+@keyframes in-62-100 { 0%, 62% { opacity: 0; } 100% { opacity: 1; } }
+
+/* the sun's glow, centered on the sun and moving with it */
+.glow { position: absolute; left: 0; top: 0; width: 92vmax; height: 92vmax; pointer-events: none; background: radial-gradient(circle closest-side, rgba(255, 240, 210, .85) 0, rgba(255, 226, 186, .38) 19.6%, rgba(250, 214, 176, .14) 52.2%, transparent 100%); animation-name: sunpath, glow-out; }
+@keyframes glow-out { 0%, 28% { opacity: .62; } 58%, 100% { opacity: 0; } }
+
+.stars { opacity: 0; -webkit-mask-image: linear-gradient(180deg, #000 0, #000 34%, transparent 60%); mask-image: linear-gradient(180deg, #000 0, #000 34%, transparent 60%); animation-name: stars-in; }
+@keyframes stars-in { 0%, 60% { opacity: 0; } 90%, 100% { opacity: 1; } }
+.st { position: absolute; left: 0; top: 0; width: 1px; height: 1px; border-radius: 50%; }
+.st-b { animation: twinkle 6.3s ease-in-out -1.2s infinite; opacity: .8; }
+.st-c { animation: twinkle 3.4s ease-in-out infinite; }
+.st-d { animation: twinkle 4.7s ease-in-out -2.1s infinite; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 45% { opacity: .35; } 60% { opacity: .85; } }
+
+/* cirrus: one mask, four colors that crossfade with the sky; drifts a little left */
+.clouds { position: absolute; left: -10%; top: 2vh; width: 120%; height: 58vh; pointer-events: none; -webkit-mask: url("img/home/cirrus.webp") center / 100% 100% no-repeat; mask: url("img/home/cirrus.webp") center / 100% 100% no-repeat; animation-name: clouds; }
+.clouds i:nth-child(1) { background: #F6F3EC; }
+.clouds i:nth-child(2) { background: #F6C9A0; }
+.clouds i:nth-child(3) { background: #A3909C; }
+.clouds i:nth-child(4) { background: #1E2A46; }
+@keyframes clouds { 0% { opacity: .42; transform: translateX(0); } 32% { opacity: .62; transform: translateX(-1.6%); } 62% { opacity: .5; transform: translateX(-3.1%); } 100% { opacity: .3; transform: translateX(-5%); } }
+
+/* the moon's halo around the name, moving with it */
+.moonglow { position: absolute; left: 50%; top: 26%; width: 116vw; height: 52vh; pointer-events: none; opacity: 0; background: radial-gradient(closest-side, rgba(214, 226, 250, .2), rgba(190, 206, 240, .08) 55%, transparent 80%); animation-name: sink, moon-in; }
+@keyframes moon-in { 0%, 58% { opacity: 0; } 72%, 100% { opacity: 1; } }
+
+/* the name: real text, sinks behind the peaks as the sun sets, then turns moon cream and glows */
+.wordmark { position: absolute; left: 50%; top: 26%; margin: 0; white-space: nowrap; transform: translate(-50%, -50%); font: 400 clamp(44px, 10.5vw, 150px)/1 var(--display); letter-spacing: -.02em; text-transform: none; color: rgba(42, 35, 41, .82); text-align: center; animation-name: sink, word-moon, word-haze; }
+@keyframes sink { 0% { transform: translate(-50%, -50%); } 100% { transform: translate(-50%, calc(-50% + 34vh)); } }
+@keyframes word-moon {
+  0%, 58% { color: rgba(42, 35, 41, .82); filter: none; }
+  58.1% { color: rgba(42, 35, 41, .82); filter: drop-shadow(0 0 .06em rgba(255, 250, 226, 0)) drop-shadow(0 0 .3em rgba(232, 236, 250, 0)); }
+  72%, 100% { color: rgba(241, 234, 192, 1); filter: drop-shadow(0 0 .06em rgba(255, 250, 226, .5)) drop-shadow(0 0 .3em rgba(232, 236, 250, .32)); }
+}
+/* over the vineyard's sky the name takes the blue of distant hills, at reduced strength */
+@keyframes word-haze { 0% { opacity: 1; } 100% { opacity: .62; } }
+.scene-pin .wordmark span, .scene-pin .wordmark em { animation-name: word-tint; animation-fill-mode: forwards; }
+@keyframes word-tint { 0% { color: rgba(241, 234, 192, 1); } 100% { color: rgba(92, 116, 150, 1); } }
+.wordmark em { display: inline-block; font: 600 1.05em/1 "Cormorant Garamond", Georgia, serif; font-style: normal; color: inherit; }
+/* the soft darker inner edge shows on the moon-colored letters only (hero.js adds .lit after sunset) */
+.wordmark.lit span, .wordmark.lit em { filter: url(#bs-edge); }
+.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* the sun: parked behind the ampersand (hero.js measures --sun-x0, --sun-y0, --sun-size), then sets
+   behind the Grand: it rides down with the name and falls faster on its own (path sampled from the
+   lookbook's curve) */
+.sun { position: absolute; left: 0; top: 0; width: var(--sun-size, 200px); aspect-ratio: 1; pointer-events: none; animation-name: sunpath, day-out; }
+.sun i { position: absolute; inset: 0; border-radius: 50%; }
+.sun i:first-child { background: radial-gradient(circle closest-side, #FFF9E6 0 62%, rgba(255, 249, 230, .7) 72%, rgba(251, 231, 184, .3) 84%, transparent 100%); }
+.sun i.k1 { background: radial-gradient(circle closest-side, #FFE2AE 0 62%, rgba(255, 226, 174, .7) 72%, rgba(240, 151, 90, .3) 84%, transparent 100%); }
+@keyframes sunpath {
+  0% { transform: translate(calc(var(--sun-x0, 50vw) - 50%), calc(var(--sun-y0, 30vh) - 50%)); }
+  10% { transform: translate(calc(var(--sun-x0, 50vw) - 50%), calc(var(--sun-y0, 30vh) - 50% + 15.6vh)); }
+  20% { transform: translate(calc(var(--sun-x0, 50vw) - 50%), calc(var(--sun-y0, 30vh) - 50% + 33.9vh)); }
+  30% { transform: translate(calc(var(--sun-x0, 50vw) - 50%), calc(var(--sun-y0, 30vh) - 50% + 53.3vh)); }
+  40% { transform: translate(calc(var(--sun-x0, 50vw) - 50%), calc(var(--sun-y0, 30vh) - 50% + 73.6vh)); }
+  100% { transform: translate(calc(var(--sun-x0, 50vw) - 50%), calc(var(--sun-y0, 30vh) - 50% + 94vh)); }
+}
+
+/* the range: every ridge layer moves together as one composited group */
+.ridge-stack { position: absolute; inset: 0; pointer-events: none; animation-name: stack, day-out; will-change: transform, opacity; }
+@keyframes day-out { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes stack { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(0, 6vh, 0); } }
+.ridge, .ridge-night, .moonlight, .moonbeams { --rw: max(100vw, 150vh); position: absolute; left: 50%; top: calc(44vh - var(--rw) * .135); width: var(--rw); max-width: none; height: calc(var(--rw) * .75); transform: translateX(-50%); }
+.ridge-relit { opacity: 0; animation-name: relit; }
+.ridge-relit:not([src]) { display: none; }
+@keyframes relit { 0%, 8% { opacity: 0; } 32%, 100% { opacity: 1; } }
+/* the range's shade: a dusk dim under a night blue, both solid colors behind the range's own mask */
+.ridge-night { -webkit-mask: url("img/home/ridge-1600.webp") center / 100% 100% no-repeat; mask: url("img/home/ridge-1600.webp") center / 100% 100% no-repeat; }
+.ridge-night .nd { background: #10121C; opacity: 0; animation-name: night-dim; }
+.ridge-night .nb { background: #0B1532; opacity: 0; animation-name: night-blue; }
+@keyframes night-dim { 0% { opacity: 0; } 100% { opacity: .5; } }
+@keyframes night-blue { 0%, 60% { opacity: 0; } 90%, 100% { opacity: .74; } }
+.moonlight, .moonbeams { pointer-events: none; mix-blend-mode: screen; }
+.moonbeams { -webkit-mask: url("img/home/ridge-1600.webp") center / 100% 100% no-repeat; mask: url("img/home/ridge-1600.webp") center / 100% 100% no-repeat; }
+
+/* light on the range by day: masked to the photo, with the light inside moving with the sun */
+.rmask { --rw: max(100vw, 150vh); overflow: hidden; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: var(--rw) auto; mask-size: var(--rw) auto; -webkit-mask-position: 50% calc(44vh - var(--rw) * .135); mask-position: 50% calc(44vh - var(--rw) * .135); }
+.ridge-air { -webkit-mask: url("img/home/ridge-1600.webp") no-repeat 50% calc(44vh - var(--rw) * .135) / var(--rw) auto, linear-gradient(180deg, rgba(0, 0, 0, .46) 12%, rgba(0, 0, 0, .3) 34%, rgba(0, 0, 0, .12) 52%, transparent 66%); -webkit-mask-composite: source-in; mask: url("img/home/ridge-1600.webp") no-repeat 50% calc(44vh - var(--rw) * .135) / var(--rw) auto, linear-gradient(180deg, rgba(0, 0, 0, .46) 12%, rgba(0, 0, 0, .3) 34%, rgba(0, 0, 0, .12) 52%, transparent 66%); mask-composite: intersect; animation-name: air-out; }
+.ridge-air i:nth-child(1) { background: #E6D3BA; }
+.ridge-air i:nth-child(2) { background: #E1A780; }
+.ridge-air i:nth-child(3) { background: #B39A93; }
+.ridge-air i:nth-child(4) { background: #182647; }
+@keyframes air-out { 0%, 60% { opacity: 1; } 90%, 100% { opacity: .2; } }
+.ridge-spill { -webkit-mask-image: url("img/home/ridge-1600.webp"); mask-image: url("img/home/ridge-1600.webp"); mix-blend-mode: soft-light; animation-name: spill-out; }
+.ridge-wrap { -webkit-mask-image: url("img/home/rim-1000.webp"); mask-image: url("img/home/rim-1000.webp"); mix-blend-mode: screen; animation-name: wrap-a; }
+.ridge-spill i, .ridge-wrap i { position: absolute; left: 0; top: 0; animation-name: sunpath; }
+.ridge-spill i { width: 104vmax; height: 104vmax; background: radial-gradient(circle closest-side, #FBE7B8 0, rgba(251, 231, 184, .45) 42%, transparent 100%); }
+.ridge-spill i.k1w { background: radial-gradient(circle closest-side, #F0975A 0, rgba(240, 151, 90, .45) 42%, transparent 100%); animation-name: sunpath, in-0-32; }
+.ridge-wrap i { width: 80vmax; height: 80vmax; background: radial-gradient(circle closest-side, #FFF7DC 0, rgba(251, 231, 184, .55) 30%, rgba(251, 231, 184, .14) 65%, transparent 100%); }
+.ridge-wrap i.k1w { background: radial-gradient(circle closest-side, #FFE2AE 0, rgba(240, 151, 90, .55) 30%, rgba(240, 151, 90, .14) 65%, transparent 100%); animation-name: sunpath, in-0-32; }
+@keyframes spill-out { 0%, 28% { opacity: .806; } 58%, 100% { opacity: 0; } }
+@keyframes wrap-a { 0% { opacity: .27; } 12.5% { opacity: .503; } 25% { opacity: .6; } 37.5% { opacity: .503; } 42% { opacity: .429; } 50% { opacity: .162; } 62%, 100% { opacity: 0; } }
+
+/* haze across the valley: one fixed mask, four colors; its wrapper fades it out into the vineyard */
+.haze-fade { position: absolute; inset: 0; pointer-events: none; animation-name: day-out; }
+.haze { -webkit-mask: linear-gradient(180deg, transparent 32%, rgba(0, 0, 0, .34) 50%, rgba(0, 0, 0, .46) 60%, rgba(0, 0, 0, .2) 70%, transparent 80%); mask: linear-gradient(180deg, transparent 32%, rgba(0, 0, 0, .34) 50%, rgba(0, 0, 0, .46) 60%, rgba(0, 0, 0, .2) 70%, transparent 80%); animation-name: haze-out; }
+.haze i:nth-child(1) { background: #E4DCCB; }
+.haze i:nth-child(2) { background: #EAC9A6; }
+.haze i:nth-child(3) { background: #8E8A9A; }
+.haze i:nth-child(4) { background: #1A2440; }
+@keyframes haze-out { 0%, 60% { opacity: 1; } 90%, 100% { opacity: .15; } }
+
+/* the vineyard's daytime sky and horizon, inside the hero under the name. The horizon is the vineyard photo
+   at the vineyard section's exact size, hung from the pin's bottom edge and raised by the overlap, so it
+   sits exactly under the section's see-through sky. */
+.dayscape { position: absolute; inset: 0; pointer-events: none; opacity: 0; animation-name: day-in; }
+@keyframes day-in { 0% { opacity: 0; } 100% { opacity: 1; } }
+.dayscape i { position: absolute; inset: 0; background: linear-gradient(#9CBDE8, #C3DBF8 85%); }
+.dayscape .horizon { position: absolute; left: 0; top: 100%; width: 100%; height: auto; max-width: none; aspect-ratio: 1600 / 896; min-height: 520px; object-fit: cover; object-position: 50% 0; animation-name: align; -webkit-mask: linear-gradient(transparent, #000 10%); mask: linear-gradient(transparent, #000 10%); }
+.dayscape .horizon:not([src]) { display: none; }
+@keyframes align { 0% { transform: translateY(0); } 100% { transform: translateY(calc(-1 * var(--ovl))); } }
+
+/* ---------- featured trip: the vineyard's trees rise over the hero's last frame ----------
+   The trees arrive graded to the hero's moonlit night with soft, matted edges, so they read as the
+   foreground of the same scene; once the hero lets go, the full daytime photo (sky and fields) fades back
+   in. Both images are the same crop: tools/home/build_treeline.py */
+.feature { position: relative; z-index: 2; aspect-ratio: 1600 / 896; min-height: 520px; margin-top: calc(-1 * var(--ovl)); overflow: hidden; background: none; }
+.feature img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+/* the same trees in daylight cross-fade over the night ones; the full photo is for reduced motion only */
+.feature .f-day { opacity: 0; animation-name: day-in; }
+.feature .f-top { display: none; }
+.feature img:not([src]) { visibility: hidden; }
+.feature-copy { z-index: 1; position: absolute; left: 0; top: 46%; bottom: 0; width: min(48%, 580px); display: flex; flex-direction: column; justify-content: flex-end; padding: 48px 36px 60px; color: #fff; }
+/* the shade behind the text fades in from the top, so it has no hard edge */
+.feature-copy::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(42, 35, 41, .8), rgba(42, 35, 41, .35) 75%, transparent); -webkit-mask: linear-gradient(transparent, #000 45%); mask: linear-gradient(transparent, #000 45%); }
+.feature-copy h2 { font: 400 clamp(2rem, 4.4vw, 3.4rem)/1.08 var(--display); margin: 12px 0 18px; }
+.feature-copy h2 span { display: block; font: 500 clamp(1.05rem, 1.8vw, 1.35rem)/1.35 var(--body); color: var(--sky-lemon); margin-top: 10px; }
+.text-link { align-self: flex-start; color: #fff; font: 600 0.9rem/1 var(--utility); letter-spacing: .2em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 5px; }
+.text-link:hover { color: var(--peach); }
+
+/* ---------- shared section bits ---------- */
+.sc { font: 600 0.82rem/1 var(--utility); letter-spacing: .22em; text-transform: uppercase; }
+.home-sec { padding: 72px 0; }
+.home-sec h2 { font: 400 clamp(1.9rem, 4vw, 2.75rem)/1.1 var(--display); margin: 0 0 14px; }
+.home-sec .intro { max-width: 640px; margin: 0 0 32px; }
+
+/* ---------- three trips in pictures ---------- */
+.gallery { background: #FBF7EA; }
+.gallery h2 span { display: block; margin-top: 10px; font: 500 clamp(1.05rem, 1.8vw, 1.3rem)/1.35 var(--body); text-transform: none; color: var(--red-earth); }
+.gallery-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.gallery-row figure { margin: 0; }
+.gallery-row img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.gallery-row figcaption { margin-top: 12px; font: 500 1.15rem/1.3 var(--body); }
+.gallery-row figcaption .sc { display: block; margin-bottom: 6px; color: var(--red-earth); }
+
+/* ---------- trip maps (Outfitter) ---------- */
+.plans { background: #EFE8CF; background-image: repeating-linear-gradient(0deg, rgba(95, 100, 80, .05) 0 1px, transparent 1px 22px); }
+.plans-top { display: flex; gap: 28px; align-items: center; margin-bottom: 32px; }
+.plans-top img { width: 112px; height: 112px; flex: none; }
+.plans-top h2 { color: var(--sedge); }
+.plans-top p { margin: 0; max-width: 640px; }
+.plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.plan { position: relative; background: #FBF7EA; padding: 12px 12px 18px; outline: 2px dashed rgba(95, 100, 80, .45); outline-offset: -7px; }
+.plan img { aspect-ratio: 3 / 4; object-fit: cover; width: 100%; }
+.plan .sc { display: block; margin: 14px 6px 2px; color: var(--red-earth); }
+.plan h3 { margin: 6px; font: 400 1.45rem/1.15 var(--display); }
+.plan h3 a { color: inherit; text-decoration: none; }
+.plan h3 a::after { content: ""; position: absolute; inset: 0; }
+.plan h3 a:focus-visible { outline: none; }
+.plan:has(a:focus-visible) { outline: 3px solid var(--blomidon); outline-offset: 2px; }
+.plan dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 10px 6px 0; font-size: .95rem; }
+.plan dt { font: 600 .9rem/1.6 var(--utility); letter-spacing: .08em; text-transform: uppercase; color: var(--mudflat); }
+.plan dd { margin: 0; }
+.stamp { position: absolute; top: 22px; right: 22px; transform: rotate(6deg); background: var(--red-earth); color: var(--sky-lemon); font: 600 .85rem/1 var(--utility); letter-spacing: .12em; text-transform: uppercase; padding: 7px 10px; border: 2px solid var(--sky-lemon); outline: 2px solid var(--red-earth); }
+.stamp.soon { background: var(--sedge); outline-color: var(--sedge); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .plan:has(a) { transition: transform .25s ease, box-shadow .25s ease; }
+  .plan:has(a):hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(42, 35, 41, .15); }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 860px) {
+  .plan-grid { grid-template-columns: 1fr; }
+  .plans-top { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 760px) {
+  .gallery-row { grid-template-columns: 1fr; }
+  .feature, .dayscape .horizon { aspect-ratio: auto; height: 78vh; min-height: 0; }
+  .feature-copy { width: 100%; top: auto; padding: 90px 20px 36px; background: linear-gradient(transparent, rgba(42, 35, 41, .85)); }
+  .feature-copy::before { display: none; }
+}
+/* the top bar on a phone: brand and three links on one line, each link an easy tap */
+@media (max-width: 480px) {
+  .topbar .wrap { gap: 10px; }
+  .brand { font-size: .8rem; white-space: nowrap; gap: 8px; }
+  .brand img { width: 30px; height: 30px; }
+  .topbar nav { gap: 14px; flex-wrap: nowrap; }
+  .topbar nav a { font-size: .82rem; letter-spacing: .1em; padding: 12px 0; }
+}
+/* the hero on a phone: the name stacks on two lines, a shorter scene, two moving layers (the name and the range) */
+@media (max-width: 640px) {
+  .scene { height: 200vh; }
+  .wordmark { white-space: normal; width: 100%; font-size: 13.5vw; line-height: 1; }
+  .wordmark span { white-space: nowrap; }
+  .wordmark span:first-child { display: block; }
+  .rmask { display: none; }
+  /* the night shade borrows the range photo as its mask: on phones, the same smaller copy the page already loaded */
+  .ridge-night, .moonbeams { -webkit-mask-image: url("img/home/ridge-1000.webp"); mask-image: url("img/home/ridge-1000.webp"); }
+  .clouds { animation-name: clouds-still; }
+  @keyframes clouds-still { 0% { opacity: .42; } 32% { opacity: .62; } 62% { opacity: .5; } 100% { opacity: .3; } }
+}
+/* reduced motion: the afternoon frame and the daytime vineyard; nothing moves */
+@media (prefers-reduced-motion: reduce) {
+  .scene { height: 100vh; }
+  .scene-pin *, .feature .f-day { animation: none !important; }
+  .dayscape, .feature .f-trees { display: none; }
+  .feature { margin-top: 0; }
+  .feature .f-top { display: block; }
+  .feature .f-day { opacity: 1; }
+}
