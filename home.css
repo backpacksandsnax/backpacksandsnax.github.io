@@ -194,13 +194,6 @@
 .home-sec .intro { max-width: 640px; margin: 0 0 32px; }
 
 /* ---------- three trips in pictures ---------- */
-.gallery { background: #FBF7EA; }
-.gallery h2 span { display: block; margin-top: 10px; font: 500 clamp(1.05rem, 1.8vw, 1.3rem)/1.35 var(--body); text-transform: none; color: var(--red-earth); }
-.gallery-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-.gallery-row figure { margin: 0; }
-.gallery-row img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
-.gallery-row figcaption { margin-top: 12px; font: 500 1.15rem/1.3 var(--body); }
-.gallery-row figcaption .sc { display: block; margin-bottom: 6px; color: var(--red-earth); }
 
 /* ---------- trip maps (Outfitter) ---------- */
 .plans { background: #EFE8CF; background-image: repeating-linear-gradient(0deg, rgba(95, 100, 80, .05) 0 1px, transparent 1px 22px); }
@@ -227,13 +220,71 @@
   .plan:has(a):hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(42, 35, 41, .15); }
 }
 
+/* ---------- Steal our trips!: the Maritime Loop drawn on the real coastline ----------
+   Ben, 2026-12-22: the gallery repeated the map cards; this shows how to take the trip. Markup comes from
+   tools/home/build_route.py. Without JavaScript, or with reduced motion, it is a map over a list of stops;
+   route.js adds .live, which pins the map and drives the route as you scroll, one stop card at a time. */
+.route { position: relative; padding: 72px 0 24px; background: #FBF7EA; }
+.route-pin { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.route-head h2 { font: 400 clamp(1.9rem, 4vw, 2.75rem)/1.1 var(--display); margin: 0 0 18px; }
+.route-head h2 span { display: block; margin-top: 10px; font: 500 clamp(1.05rem, 1.8vw, 1.3rem)/1.35 var(--body); color: var(--red-earth); }
+.route-map { display: block; width: 100%; height: auto; max-height: 78vh; border-radius: 14px; }
+.route-map .sea { fill: #D9E3EE; }
+.route-map .land { fill: #ECE4C4; stroke: #C9BC92; stroke-width: 1; stroke-linejoin: round; }
+.route-map .land.ns { fill: #F4EDCB; }
+.route-map .water { font: 600 15px var(--utility); letter-spacing: .28em; text-transform: uppercase; fill: #7F93AE; text-anchor: middle; }
+.route-map .road { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.route-map .ghost { stroke: rgba(126, 74, 60, .35); stroke-width: 2.5; stroke-dasharray: 1 7; }
+.route-map .live { stroke: var(--red-earth); stroke-width: 4.5; }
+.route-map .stop { fill: #FBF7EA; stroke: var(--aubergine); stroke-width: 3; transform-box: fill-box; transform-origin: center; transition: transform .3s, fill .3s; }
+.route-map .stop.seen { fill: var(--ochre); }
+.route-map .stop.here { transform: scale(1.45); fill: var(--ochre); }
+.route-map .car { display: none; }
+.route-map .car circle { fill: var(--aubergine); stroke: var(--sky-lemon); stroke-width: 3; }
+.route-map .car .dot { fill: var(--ochre); stroke: none; }
+.legs { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
+.leg { background: #fff; padding: 10px 10px 16px; box-shadow: 0 1px 0 rgba(42, 35, 41, .08), 0 8px 22px rgba(42, 35, 41, .08); }
+.leg img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.leg img:not([src]) { visibility: hidden; }
+.leg-text { padding: 12px 8px 0; }
+.leg .sc { color: var(--red-earth); margin: 0; }
+.leg h3 { font: 400 1.35rem/1.15 var(--display); margin: 8px 0 8px; }
+.leg p:not(.sc) { margin: 0; font-size: .98rem; line-height: 1.55; }
+.leg .btn { margin-top: 16px; }
+.route-credit { max-width: 1180px; margin: 14px auto 0; padding: 0 20px; font-size: .72rem; color: #5E5663; }
+
+/* live: the map stays put and the route draws as you scroll; one stop card at a time */
+.route.live { height: calc(100vh + var(--legs, 10) * 46vh); padding: 0; }
+.route.live .route-pin { position: sticky; top: 0; height: 100vh; max-width: 1240px; display: grid; grid-template-columns: minmax(300px, 400px) 1fr; grid-template-rows: auto 1fr; gap: 0 48px; padding: 56px 32px 40px; }
+.route.live .route-head { grid-column: 1; }
+.route.live .route-map { grid-column: 2; grid-row: 1 / 3; align-self: center; max-height: calc(100vh - 96px); width: 100%; }
+.route.live .route-map .car { display: inline; }
+.route.live .legs { grid-column: 1; position: relative; margin: 0; display: block; }
+.route.live .leg { position: absolute; left: 0; right: 0; top: 0; opacity: 0; transform: translateY(14px); transition: opacity .15s ease, transform .15s ease; pointer-events: none; }
+.route.live .leg.on { opacity: 1; transform: none; pointer-events: auto; transition-duration: .3s; transition-delay: .15s; }
+/* the old card is gone before the new one arrives, so two cards never show at once */
+.route.live .route-credit { position: absolute; right: 32px; bottom: 12px; margin: 0; padding: 0; }
+
 /* ---------- phones ---------- */
 @media (max-width: 860px) {
   .plan-grid { grid-template-columns: 1fr; }
   .plans-top { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 760px) {
-  .gallery-row { grid-template-columns: 1fr; }
+  /* the route on a phone: heading, then the map, then the stop card beside its photo */
+  .route.live .route-pin { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; gap: 10px; padding: 18px 14px 14px; height: 100svh; }
+  .route.live .route-head h2 { font-size: 1.6rem; margin-bottom: 0; }
+  .route.live .route-head h2 span { font-size: .95rem; margin-top: 4px; }
+  .route.live .route-head .eyebrow { margin-bottom: 6px; }
+  .route.live .route-map { grid-column: 1; grid-row: 2; max-height: 42svh; }
+  .route.live .legs { grid-column: 1; grid-row: 3; }
+  .route.live .leg.has-photo { display: grid; grid-template-columns: 42% 1fr; gap: 10px; align-items: start; }
+  .route.live .leg img { aspect-ratio: 4 / 5; }
+  .route.live .leg-text { padding: 2px 2px 0; }
+  .route.live .leg h3 { font-size: 1.1rem; margin: 6px 0; }
+  .route.live .leg p:not(.sc) { font-size: .86rem; line-height: 1.45; }
+  .route.live .route-credit { right: 14px; bottom: 6px; }
+  .route-map .water { font-size: 30px; letter-spacing: .14em; }
   .feature, .dayscape .horizon { aspect-ratio: auto; height: 78vh; min-height: 0; }
   .feature-copy { width: 100%; top: auto; padding: 90px 20px 36px; background: linear-gradient(transparent, rgba(42, 35, 41, .85)); }
   .feature-copy::before { display: none; }
